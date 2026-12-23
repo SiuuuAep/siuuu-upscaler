@@ -1,0 +1,14 @@
+# Keep the build context tiny; the Dockerfile copies explicit files anyway.
+.git
+.gitignore
+.gcloudignore
+.dockerignore
+Dockerfile
+cloudbuild.yaml
+firebase.json
+deploy-cloud-run.ps1
+deploy-cloud-run.sh
+README.md
+scripts
+node_modules
+*.log

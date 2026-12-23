@@ -1,0 +1,16 @@
+{
+  "name": "video-ai-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Siuuu Upscaler — a zero-dependency enhancement workspace for phones and low-end PCs, with an optional local bridge to an installed Topaz Video AI engine.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build:models": "node scripts/build-models.mjs",
+    "check": "node --check server.mjs && node --check js/models.js && node --check js/engine.js && node --check js/exporter.js && node --check js/app.js && node --check js/actions.js && node --check js/actions2.js && node --check js/actions3.js && node --check sw.js"
+  },
+  "license": "UNLICENSED"
+}

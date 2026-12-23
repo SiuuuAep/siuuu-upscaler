@@ -1,0 +1,35 @@
+# Deploy Video AI 5 · Lite to Google Cloud Run with Cloud Build.
+#
+#   gcloud builds submit --config cloudbuild.yaml
+#
+# or simply run ./deploy-cloud-run.sh / deploy-cloud-run.ps1, which calls
+# `gcloud run deploy --source .` directly.
+#
+# The service runs the static app + on-device Lite engine only. Topaz Video AI
+# binaries/weights are not part of the image and cannot be served from Cloud Run.
+substitutions:
+  _SERVICE: tvai-lite
+  _REGION: us-central1
+
+steps:
+  - id: Deploy to Cloud Run
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --source=.
+      - --region=${_REGION}
+      - --platform=managed
+      - --allow-unauthenticated
+      - --port=8080
+      - --cpu=1
+      - --memory=512Mi
+      - --min-instances=0
+      - --max-instances=4
+      - --timeout=300
+      - --set-env-vars=NODE_ENV=production
+
+options:
+  logging: CLOUD_LOGGING_ONLY

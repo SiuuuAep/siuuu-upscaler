@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1d">
+<meta name="description" content="Siuuu Upscaler — a lightweight enhancement workspace that runs on phones and low-end PCs.">
+<title>Siuuu Upscaler</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-mview="preview" data-compare="split">
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="M17 5v14l-9-7z" fill="currentColor" stroke="none"/><path d="M5 5v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-step-fwd" viewBox="0 0 24 24"><path d="M7 5v14l9-7z" fill="currentColor" stroke="none"/><path d="M19 5v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M18 5.5v13L9 12zM9 5.5v13L3 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-skip-fwd" viewBox="0 0 24 24"><path d="M6 5.5v13L15 12zM15 5.5v13L21 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M7 4v16M7 8h4M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M17 4v16M17 8h-4M17 16h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v18" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10l-2 2 2 2M15.5 10l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-before" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5v14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M7.5 9.5h3v5h-3z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-after" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5v14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/><path d="M13.5 9.5h3v5h-3z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.2 15.2L21 21M8 10.5h5M10.5 8v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.2 15.2L21 21M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5L12 4l4.5 4.5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7.5 11.5L12 16l4.5-4.5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 4.5v15M17 4.5v15M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 17l5-5 3.5 3.5L16 12l4 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.1 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.5L3.5 10.8l6.3-2.2z" fill="currentColor" stroke="none"/><circle cx="18.5" cy="18" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.4 5.7M20 5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 7.6v.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="titlebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+      <span class="brand-title">Siuuu <span class="brand-ver">Upscaler</span></span>
+      <span class="brand-tag">Lite</span>
+    </div>
+    <div class="titlebar-right">
+      <button type="button" class="engine-chip" id="engineChip" title="Engine and performance settings">
+        <span class="engine-dot" id="engineDot"></span>
+        <span id="engineChipText">On-device Lite</span>
+        <svg class="icon xs"><use href="#i-chevron"/></svg>
+      </button>
+      <button type="button" class="btn btn-ghost btn-sm" id="installBtn" hidden title="Install as an app">Install</button>
+    </div>
+  </header>
+
+  <nav class="menubar" aria-label="Main menu">
+    <button type="button" data-menu="file">File</button>
+    <button type="button" data-menu="edit">Edit</button>
+    <button type="button" data-menu="view">View</button>
+    <button type="button" data-menu="process">Process</button>
+    <button type="button" data-menu="account">Account</button>
+    <button type="button" data-menu="plugins">Plugins</button>
+    <button type="button" data-menu="help">Help</button>
+  </nav>
+  <div class="menu-pop" id="menuPop" hidden></div>
+
+  <main class="workspace" id="workspace">
+    <section class="preview-pane" id="previewPane" aria-label="Preview">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <div class="media-frame" id="mediaFrame" data-compare="split" hidden>
+            <img class="orig-layer" id="imageEl" alt="Source preview" draggable="false" hidden>
+            <video class="orig-layer" id="videoEl" playsinline preload="auto" hidden></video>
+            <canvas class="after-layer" id="processedCanvas" aria-label="Processed preview"></canvas>
+            <div class="stage-labels" id="stageLabels">
+              <span class="stage-label" id="beforeLabel">Before</span>
+              <span class="stage-label after" id="afterLabel">After</span>
+            </div>
+            <div class="split-handle" id="splitHandle" role="slider" aria-label="Comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+              <span class="split-grip" aria-hidden="true">‹ ›</span>
+            </div>
+          </div>
+
+          <div class="stage-empty" id="stageEmpty" hidden>
+            <div class="empty-mark"><svg><use href="#i-film"/></svg></div>
+            <div class="empty-title">Open a video or image to begin</div>
+            <div class="empty-sub">Works on phones and low-end PCs. Drop a file here, or load the synthetic demo frame.</div>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="emptyOpenBtn">Open media</button>
+              <button type="button" class="btn btn-ghost" id="emptyDemoBtn">Load demo frame</button>
+            </div>
+          </div>
+
+          <div class="stage-scrim" id="stageScrim" hidden>
+            <div class="scrim-title" id="scrimTitle">Not Processed</div>
+            <div class="scrim-sub" id="scrimSub">To preview your settings, click the Preview button below.</div>
+          </div>
+
+          <div class="stage-busy" id="stageBusy" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="busyText">Processing…</span>
+          </div>
+
+          <div class="stage-chip stale" id="staleBadge" hidden>Settings changed — click Preview to refresh</div>
+          <div class="stage-chip mode" id="previewModeBadge" hidden></div>
+          <div class="stage-res" id="stageRes"></div>
+          <div class="stage-drop" id="dropHint" aria-hidden="true"><svg><use href="#i-plus"/></svg> Drop to add to Sources</div>
+        </div>
+      </div>
+
+      <div class="transport" id="transport">
+        <div class="transport-group left">
+          <button type="button" class="icon-btn" id="setInBtn" title="Set trim in point at playhead" disabled><svg><use href="#i-in"/></svg></button>
+          <button type="button" class="icon-btn" id="setOutBtn" title="Set trim out point at playhead" disabled><svg><use href="#i-out"/></svg></button>
+          <span class="transport-sep" aria-hidden="true"></span>
+          <button type="button" class="icon-btn" id="zoomOutBtn" title="Zoom out"><svg><use href="#i-zoom-out"/></svg></button>
+          <input type="range" class="zoom-range" id="zoomRange" min="50" max="200" step="5" value="100" aria-label="Preview zoom">
+          <button type="button" class="icon-btn" id="zoomInBtn" title="Zoom in"><svg><use href="#i-zoom-in"/></svg></button>
+          <span class="timecode" id="timecodeNow">00:00:00:00</span>
+        </div>
+
+        <div class="transport-group center">
+          <button type="button" class="icon-btn" id="skipBackBtn" title="Go to start" disabled><svg><use href="#i-skip-back"/></svg></button>
+          <button type="button" class="icon-btn" id="stepBackBtn" title="Previous frame" disabled><svg><use href="#i-step-back"/></svg></button>
+          <button type="button" class="icon-btn play-btn" id="playBtn" title="Play / pause (Space)" disabled><svg><use href="#i-play"/></svg></button>
+          <button type="button" class="icon-btn" id="stepFwdBtn" title="Next frame" disabled><svg><use href="#i-step-fwd"/></svg></button>
+          <button type="button" class="icon-btn" id="skipFwdBtn" title="Go to end" disabled><svg><use href="#i-skip-fwd"/></svg></button>
+        </div>
+
+        <div class="transport-group right">
+          <button type="button" class="btn btn-primary preview-btn" id="previewBtn" title="Preview with current settings (P)">
+            <span class="btn-label">Preview (3s)</span>
+          </button>
+          <span class="transport-sep" aria-hidden="true"></span>
+          <div class="seg" role="group" aria-label="Comparison mode">
+            <button type="button" class="icon-btn seg-btn" data-compare="split" title="Split comparison"><svg><use href="#i-split"/></svg></button>
+            <button type="button" class="icon-btn seg-btn" data-compare="before" title="Show original only"><svg><use href="#i-before"/></svg></button>
+            <button type="button" class="icon-btn seg-btn" data-compare="after" title="Show processed only"><svg><use href="#i-after"/></svg></button>
+          </div>
+          <select class="select select-sm fit-select" id="fitSelect" aria-label="Preview zoom preset">
+            <option value="fit">Fit</option>
+            <option value="custom" hidden>Custom</option>
+            <option value="125">125%</option>
+            <option value="150">150%</option>
+            <option value="200">200%</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="timeline" id="timelineWrap">
+        <div class="timeline-ticks" aria-hidden="true"></div>
+        <div class="timeline-track">
+          <div class="timeline-range" id="trimRange" hidden></div>
+          <input type="range" id="seek" class="seek-range" min="0" max="1000" step="1" value="0" aria-label="Timeline position" disabled>
+        </div>
+        <div class="timeline-labels">
+          <span id="timeStart">00:00:00:00</span>
+          <span class="timeline-hint" id="timelineHint">Still image</span>
+          <span id="timeEnd">00:00:00:00</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-panel" id="rightPanel" aria-label="Settings">
+      <div class="panel-scroll" id="panelScroll">
+        <div class="preset-row">
+          <span class="panel-title">Preset</span>
+          <select class="select" id="presetSelect" aria-label="Preset"></select>
+          <button type="button" class="icon-btn" id="presetInfoBtn" title="About presets"><svg><use href="#i-info"/></svg></button>
+        </div>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>Video settings</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="cropBtn" title="Stabilization auto-crops the frame. Open Stabilization settings.">Crop</button>
+          </div>
+          <div class="row">
+            <span class="row-label">Input</span>
+            <span class="row-value" id="inputValue">No media</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="editInputBtn">Edit</button>
+          </div>
+          <div class="row">
+            <label class="row-label" for="resSelect">Resolution</label>
+            <select class="select row-control" id="resSelect" aria-label="Output resolution"></select>
+          </div>
+          <div class="row">
+            <label class="row-label" for="fpsSelect">Frame rate</label>
+            <select class="select row-control" id="fpsSelect" aria-label="Output frame rate"></select>
+          </div>
+          <p class="row-note" id="resNote" hidden></p>
+        </section>
+
+        <section class="panel-section collapsible" id="secEnhance">
+          <div class="section-bar">
+            <button type="button" class="collapse-btn" id="enhanceToggleBtn" aria-expanded="true" aria-controls="enhanceBody">
+              <svg class="icon chev"><use href="#i-chevron"/></svg>
+              <span>Enhancement</span>
+            </button>
+            <label class="switch" title="Enable enhancement">
+              <input type="checkbox" id="enhanceEnabled" aria-label="Enable enhancement">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="section-body" id="enhanceBody">
+            <div class="row">
+              <label class="row-label" for="videoTypeSelect">Video type</label>
+              <select class="select row-control" id="videoTypeSelect">
+                <option value="progressive">Progressive</option>
+                <option value="interlaced">Interlaced</option>
+              </select>
+            </div>
+            <div class="row">
+              <label class="row-label" for="modelSelect">AI model</label>
+              <select class="select row-control" id="modelSelect" aria-label="Enhancement AI model"></select>
+            </div>
+            <div class="model-info">
+              <p class="model-desc" id="modelDesc"></p>
+              <div class="model-meta" id="modelMeta"></div>
+            </div>
+            <div class="row params-row" id="paramsRow" hidden>
+              <span class="row-label">Parameters</span>
+              <span class="row-value" id="paramsMode">Manual</span>
+            </div>
+            <div class="param-tools" id="paramTools" hidden>
+              <button type="button" class="btn btn-ghost btn-sm" id="autoParamsBtn">Auto</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetParamsBtn"><svg class="icon xs"><use href="#i-refresh"/></svg> Reset</button>
+            </div>
+            <div class="sliders" id="sliders"></div>
+            <p class="row-note" id="enhanceNote" hidden></p>
+          </div>
+        </section>
+
+        <section class="panel-section collapsible" id="secInterp">
+          <div class="section-bar">
+            <button type="button" class="collapse-btn" id="interpToggleBtn" aria-expanded="true" aria-controls="interpBody">
+              <svg class="icon chev"><use href="#i-chevron"/></svg>
+              <span>Frame interpolation</span>
+            </button>
+            <label class="switch" title="Enable frame interpolation">
+              <input type="checkbox" id="interpEnabled" aria-label="Enable frame interpolation">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="section-body" id="interpBody">
+            <div class="row">
+              <label class="row-label" for="interpModelSelect">AI model</label>
+              <select class="select row-control" id="interpModelSelect"></select>
+            </div>
+            <p class="model-desc" id="interpDesc"></p>
+            <p class="row-note" id="interpNote"></p>
+          </div>
+        </section>
+
+        <section class="panel-section collapsible" id="secStab">
+          <div class="section-bar">
+            <button type="button" class="collapse-btn" id="stabToggleBtn" aria-expanded="true" aria-controls="stabBody">
+              <svg class="icon chev"><use href="#i-chevron"/></svg>
+              <span>Stabilization</span>
+            </button>
+            <label class="switch" title="Enable stabilization">
+              <input type="checkbox" id="stabEnabled" aria-label="Enable stabilization">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="section-body" id="stabBody">
+            <div class="row">
+              <label class="row-label" for="stabModelSelect">AI model</label>
+              <select class="select row-control" id="stabModelSelect"></select>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><label for="stabStrength">Auto-crop strength</label><span class="slider-val" id="stabStrengthVal">35</span></div>
+              <input type="range" id="stabStrength" min="0" max="100" step="1" value="35">
+            </div>
+            <p class="model-desc" id="stabDesc"></p>
+            <p class="row-note" id="stabNote"></p>
+          </div>
+        </section>
+
+        <section class="engine-note" id="engineNote"></section>
+      </div>
+
+      <div class="panel-footer">
+        <select class="select select-sm" id="codecSelect" aria-label="Export format">
+          <option value="mp4">H.264 (MP4)</option>
+          <option value="webm">WebM (VP9)</option>
+        </select>
+        <div class="export-group">
+          <button type="button" class="btn btn-primary export-btn" id="exportBtn"><svg class="icon"><use href="#i-export"/></svg><span>Export As</span></button>
+          <button type="button" class="icon-btn export-more" id="exportMenuBtn" title="More export options" aria-label="More export options"><svg class="icon xs"><use href="#i-chevron"/></svg></button>
+        </div>
+        <div class="export-pop" id="exportPop" hidden>
+          <button type="button" data-export="video">Export video (current settings)</button>
+          <button type="button" data-export="frame">Export current frame as PNG (image)</button>
+          <button type="button" data-export="source-frame">Export original frame (no processing)</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="library-panel" id="libraryPanel" aria-label="Sources, previews and exports">
+      <div class="sources-pane">
+        <div class="sources-head">
+          <button type="button" class="btn btn-ghost btn-icon-sm" id="addSourceBtn" title="Add video or image"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <h2>Sources</h2>
+          <span class="sources-meta" id="sourcesMeta"></span>
+        </div>
+        <div class="sources-grid" id="sourcesGrid"></div>
+      </div>
+      <div class="results-pane">
+        <div class="result-tabs" role="tablist" aria-label="Previews and exports">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="previews" id="tabPreviews">Previews</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="exports" id="tabExports">Exports <span class="tab-count" id="exportCount" hidden></span></button>
+        </div>
+        <div class="result-list" id="previewList" role="tabpanel"></div>
+        <div class="result-list" id="exportList" role="tabpanel" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Sections">
+    <button type="button" data-mview="preview" class="active"><svg><use href="#i-split"/></svg><span>Preview</span></button>
+    <button type="button" data-mview="adjust"><svg><use href="#i-spark"/></svg><span>Adjust</span></button>
+    <button type="button" data-mview="files"><svg><use href="#i-film"/></svg><span>Files</span></button>
+    <button type="button" data-mview="export" class="nav-export"><svg><use href="#i-export"/></svg><span>Export</span></button>
+  </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="video/*,image/*" multiple hidden>
+
+<script src="js/models.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/app.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/actions2.js"></script>
+<script src="js/actions3.js"></script>
+</body>
+</html>

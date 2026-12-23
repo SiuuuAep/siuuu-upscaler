@@ -1,0 +1,12 @@
+# Files not needed by `gcloud run deploy --source .` / `gcloud builds submit`.
+.git
+.gitignore
+.gcloudignore
+.dockerignore
+firebase.json
+deploy-cloud-run.ps1
+deploy-cloud-run.sh
+README.md
+scripts
+node_modules
+*.log
